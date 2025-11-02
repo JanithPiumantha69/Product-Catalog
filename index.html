@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PRODUCT CATALOG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>PRODUCT CATALOG</h1>
+    <p class="sub">Surf through the products and add your own.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Add a Product</h2>
+      <form id="product-form" autocomplete="off">
+        <div class="grid-2">
+          <div class="left">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" type="text" maxlength="80" required placeholder="e.g. Moon Lamp" />
+            </div>
+
+            <div class="field">
+              <label for="desc">Description</label>
+              <textarea id="desc" rows="4" maxlength="500" required placeholder="Short description"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Rating</label>
+              <div id="add-stars" class="star-input" role="radiogroup" aria-label="Select rating"></div>
+              <input type="hidden" id="add-rating" value="0" />
+            </div>
+
+            <div class="field">
+              <label for="price">Price</label>
+              <input id="price" type="number" min="0" step="0.01" placeholder="e.g. 49.99" />
+            </div>
+
+            <button type="submit" class="btn primary">Add product</button>
+          </div>
+
+          <div class="right">
+            <div class="field">
+              <label>Image (local only)</label>
+              <label class="file-drop">
+                <input type="file" id="image" accept="image/*" hidden />
+                <div class="file-drop-inner">
+                  <div class="thumb" id="add-thumb" aria-hidden="true"></div>
+                  <div class="file-text" id="add-file-text">
+                    Click to upload or drop an image 
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Products</h2>
+      <ul id="product-list" class="grid"></ul>
+      <p id="empty" class="empty">No products yet — add one above!</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
